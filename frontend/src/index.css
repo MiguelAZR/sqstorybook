@@ -1,0 +1,115 @@
+:root{
+  --hdr-h: 56px;
+  --sbw: 260px;      /* ancho sidebar (desktop) */
+  --sbw-mini: 76px;  /* ancho colapsado (desktop) */
+  --bg: #f6f7fb; --card:#fff; --line:#e5e7eb; --txt:#111827; --muted:#6b7280; --brand:#111827;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font:clamp(13px,.9vw,15px)/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--txt)}
+
+/* Layout base (mobile-first) */
+.app{
+  display:grid; grid-template-rows:var(--hdr-h) 1fr; grid-template-columns:1fr;
+  grid-template-areas:"header" "content"; min-height:100vh;
+}
+
+/* Header */
+.header{
+  grid-area:header;height:var(--hdr-h);display:flex;align-items:center;gap:12px;
+  padding:0 12px;background:#fff;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:40
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.hsp{flex:1}
+.iconbtn{
+  display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer
+}
+
+/* Quicklinks del header (React / Storybook) */
+.quicklinks{display:flex;align-items:center;gap:10px;margin-right:8px}
+.ql{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;text-decoration:none;
+  box-shadow:0 1px 0 rgba(0,0,0,.02)
+}
+.ql:hover{background:#f7f8fa}
+.ql-ic{font-size:16px;line-height:0}
+
+/* En móviles muy pequeños solo icono */
+@media (max-width:420px){
+  .ql-lbl{display:none}
+  .ql{padding:0 10px}
+}
+
+/* Content */
+.content{grid-area:content;padding:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04)
+}
+
+/* Sidebar como drawer en móvil */
+.sidebar{
+  position:fixed;top:var(--hdr-h);left:0;height:calc(100vh - var(--hdr-h));
+  width:min(86vw,300px);background:#fff;border-right:1px solid var(--line);
+  transform:translateX(-100%);transition:transform .25s ease;z-index:50;
+  padding:10px 10px 16px;overflow:auto
+}
+.sidebar.open{transform:translateX(0)}
+.sidebar .close{margin-bottom:10px;width:100%}
+.nav{list-style:none;padding:6px;margin:0;display:grid;gap:6px}
+.nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:inherit}
+.nav a:hover,.nav a:focus{background:#f3f4f6;outline:none}
+.nav a.active{background:#111827;color:#fff}
+.nav .ic{width:22px;text-align:center;opacity:.85}
+.nav .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:none}
+.overlay.show{display:block}
+
+/* Ocultar sandwich/X en desktop */
+.hamburger{display:inline-flex}        /* visible en móvil */
+@media (min-width:900px){
+  .hamburger{display:none}             /* oculta ☰ en laptop/desktop */
+  .sidebar .close{display:none}        /* oculta ✕ dentro del sidebar */
+}
+
+/* Desktop ≥900px */
+@media (min-width:900px){
+  .app{grid-template-columns:var(--sbw) 1fr;grid-template-areas:"header header" "sidebar content"}
+  .header{padding:0 16px}
+  .sidebar{position:sticky;transform:none;top:var(--hdr-h);width:auto;height:calc(100vh - var(--hdr-h));z-index:10}
+  .overlay{display:none!important}
+  .app.collapsed{grid-template-columns:var(--sbw-mini) 1fr}
+  .app.collapsed .lbl{display:none}
+}
+
+/* Dark mode opcional */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0d12;--card:#0f1218;--line:#202635;--txt:#e6e8ee;--muted:#a0a6b5;--brand:#7dd3fc}
+  .header,.sidebar,.card{background:var(--card);border-color:var(--line)}
+  .nav a:hover,.nav a:focus{background:#141926}
+}
+
+/* Grupo (categoría) del sidebar */
+.group{
+  width:100%;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:12px; background:#fff;
+  border:1px solid transparent; cursor:pointer;
+}
+.group:hover{ background:#f3f4f6 }
+.group .chev{ margin-left:auto; transition:transform .2s ease; opacity:.7 }
+.group.open .chev{ transform:rotate(180deg) }
+
+/* Submenú */
+.submenu{ display:none; margin:4px 0 6px 32px; padding-left:0; list-style:none; gap:4px }
+.submenu.show{ display:grid }
+.ic.child{ width:14px; text-align:center; opacity:.55 }
+
+/* Alineación/estado */
+.nav li{ list-style:none }
+
+

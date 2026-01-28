@@ -1,0 +1,61 @@
+:root{
+  --radius:12px;
+  --card-bg:#fff;
+  --card-border:#e5e7eb;
+  --shadow:0 8px 24px rgba(0,0,0,.06);
+  --muted:#6b7280;
+}
+
+/* Card del bloque de código */
+.cb-card{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:0; /* importante cuando vive en grid/flex */
+}
+
+.cb-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 12px;
+  border-bottom:1px solid var(--card-border);
+}
+
+.cb-title{ font-size:14px; font-weight:600; color:#111827; }
+
+.cb-copy{
+  font-size:12px;
+  padding:6px 10px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+  background:#fff;
+  cursor:pointer;
+}
+.cb-copy:hover{ background:#f8fafc; }
+
+/* Área de código */
+.cb-pre{
+  margin:0;
+  padding:12px;
+  background:#414141;      /* o #0b1020 si prefieres más oscuro */
+  color:#e6e6e6;
+  overflow:auto;
+  white-space:pre;         /* no wraps */
+  line-height:1.5;
+  flex:1;                  /* ocupa el alto restante */
+  min-height:0;            /* evita overflow en contenedores flex */
+}
+
+
+.cb-card{ height:100%; min-height:0; }
+.cb-pre{
+  overflow:auto;           /* scroll interno, no empujar columna */
+  white-space:pre;         /* no wrap raro */
+  flex:1; min-height:0;
+}

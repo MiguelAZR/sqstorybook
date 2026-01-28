@@ -1,0 +1,28 @@
+/* estilo básico listo para usar */
+.react-paginate {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  gap: 8px;
+}
+
+.react-paginate li a {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  color: #333;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.react-paginate li.selected a {
+  background-color: #0366d6;
+  color: white;
+  border-color: #0366d6;
+}
+
+.react-paginate li.disabled a {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

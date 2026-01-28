@@ -1,0 +1,37 @@
+:root{
+  --hdr-h: 56px;   /* alto real de tu header/topbar */
+  --gap:16px;
+  --radius:12px;
+  --border:#e5e7eb;
+}
+
+/* si tienes un header propio, asegúralo arriba */
+.app-header{
+  position: sticky; top:0; z-index: 10;
+}
+
+/* grid 50/50 */
+.lm-two-col{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:var(--gap);
+  align-items:stretch;
+}
+
+/* tarjetas */
+.lm-card{ border:1px solid var(--border); border-radius:var(--radius);
+  background:#fff; overflow:hidden; display:flex; flex-direction:column; min-height:0; }
+.lm-card-body{ padding:0; display:flex; flex-direction:column; flex:1; min-height:0; }
+
+/* Mapa: resta header y padding para que no lo tape */
+.lm-map-wrap{
+  /* ocupa la ventana menos header y gaps laterales del layout */
+  height: clamp(360px, calc(100dvh - var(--hdr-h) - 2*var(--gap)), 100vh);
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  z-index: 0; /* queda bajo el header (que tiene z-index:10) */
+}
+
+/* heredar radio */
+.leaflet-container{ border-radius: inherit; }
